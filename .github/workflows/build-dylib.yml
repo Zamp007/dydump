@@ -1,0 +1,44 @@
+name: Build dydump dylib
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install dependencies
+        run: |
+          brew install ldid dpkg make xz
+
+      - name: Setup Theos
+        run: |
+          export THEOS=$GITHUB_WORKSPACE/theos
+          git clone --recursive https://github.com/theos/theos.git $THEOS
+          mkdir -p $THEOS/sdks
+          curl -L https://github.com/theos/sdks/releases/latest/download/iPhoneOS16.5.sdk.tar.xz -o sdk.tar.xz
+          tar -xf sdk.tar.xz -C $THEOS/sdks
+          rm sdk.tar.xz
+          echo "THEOS=$THEOS" >> $GITHUB_ENV
+
+      - name: Build dydump
+        run: |
+          make clean package FINALPACKAGE=1
+          ls -la packages/
+
+      - name: Extract dylib from deb
+        run: |
+          mkdir -p out
+          dpkg-deb -x packages/*.deb out/
+          find out -name "*.dylib" -exec cp {} ./DYDump.dylib \;
+
+      - name: Upload dylib artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DYDump-dylib
+          path: DYDump.dylib
