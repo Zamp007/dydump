@@ -9,13 +9,12 @@ TWEAK_NAME = dydump
 $(TWEAK_NAME)_FILES = Tweak.x \
 	IOSLogger.m DYDumpHeaderDumper.m DYDumpHeaderDumperUI.m \
 	$(wildcard ClassDumpRuntime/ClassDump/Models/*.m) \
-		$(wildcard ClassDumpRuntime/ClassDump/Models/ParseTypes/*.m) \
-		$(wildcard ClassDumpRuntime/ClassDump/Models/Reflections/*.m) \
-		$(wildcard ClassDumpRuntime/ClassDump/Services/*.m)
+	$(wildcard ClassDumpRuntime/ClassDump/Models/ParseTypes/*.m) \
+	$(wildcard ClassDumpRuntime/ClassDump/Models/Reflections/*.m) \
+	$(wildcard ClassDumpRuntime/ClassDump/Services/*.m)
 
-$(TWEAK_NAME)_CFLAGS = -fobjc-arc -I/Users/raul/Developer/Theos/dydump/ClassDumpRuntime/Sources/ClassDumpRuntime/include
-$(TWEAK_NAME)_CFLAGS += -fobjc-arc -Wno-deprecated-declarations -Wno-nullability-completeness  -Wno-arc-performSelector-leaks
+$(TWEAK_NAME)_CFLAGS = -fobjc-arc -I$(THEOS_PROJECT_DIR)/ClassDumpRuntime/Sources/ClassDumpRuntime/include
+$(TWEAK_NAME)_CFLAGS += -fobjc-arc -Wno-deprecated-declarations -Wno-nullability-completeness -Wno-arc-performSelector-leaks
 $(TWEAK_NAME)_LIBRARIES = c++abi substrate
-
 
 include $(THEOS_MAKE_PATH)/tweak.mk
